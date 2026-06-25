@@ -1,0 +1,29 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+
+local Window = Library:NewWindow("Main")
+local MainSection = Window:NewSection("Features")
+
+MainSection:CreateButton("Auto The Schlob", function()
+    local player = game:GetService("Players").LocalPlayer
+    local character = player.Character
+    if not character then return end
+    
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    
+    game:GetService("ReplicatedStorage").GeneralAbility:FireServer()
+    
+    task.wait(1.5)
+    
+    for i = 1, 8 do
+        if workspace:FindFirstChild("Arena") and workspace.Arena:FindFirstChild("Plate") then
+            local currentCharacter = player.Character
+            local currentHrp = currentCharacter and currentCharacter:FindFirstChild("HumanoidRootPart")
+            if currentHrp then
+                currentHrp.CFrame = workspace.Arena.Plate.CFrame
+            end
+        end
+        task.wait(0.5)
+    end
+end)
+
